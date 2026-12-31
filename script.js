@@ -60,7 +60,7 @@ const members = [
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    photo: "images/member1.jpg",
+    photo: "images/member 1.jpg",
     seed: "bhargav",
     whatsapp: "917680840985"   // <-- Replace with Bhargav's real WhatsApp number
   },
@@ -68,7 +68,7 @@ const members = [
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    photo: "images/member2.jpg",
+    photo: "images/member 2.jpg",
     seed: "nagarjuna",
     whatsapp: "918219888238"   // <-- Replace with Nagarjuna's real WhatsApp number
   },
@@ -76,7 +76,7 @@ const members = [
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    photo: "images/member3.jpg",
+    photo: "images/member 3.jpg",
     seed: "karthik",
     whatsapp: "916302716313"   // <-- Replace with Karthik's real WhatsApp number
   },
@@ -84,7 +84,7 @@ const members = [
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    photo: "images/member4.jpg",
+    photo: "images/member 4.jpg",
     seed: "massmithra",
     whatsapp: "919701427307"   // <-- Replace with Mass Mithra's real WhatsApp number
   }
