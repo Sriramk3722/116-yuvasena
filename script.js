@@ -56,28 +56,28 @@ const members = [
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    photo: "images/member1.jpg",
+    photo: "images/member 1.jpg",
     seed: "bhargav"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    photo: "images/member2.jpg",
+    photo: "images/member 2.jpeg",
     seed: "nagarjuna"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    photo: "images/member3.jpg",
+    photo: "images/member 3.jpeg",
     seed: "karthik"
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    photo: "images/member4.jpg",
+    photo: "images/member 4.jpeg",
     seed: "massmithra"
   }
 ];
