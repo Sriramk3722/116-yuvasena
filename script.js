@@ -56,33 +56,64 @@ const members = [
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    photo: "images/member 1.jpg",
+    photo: "images/member1.jpg",
     seed: "bhargav"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    photo: "images/member 2.jpeg",
+    photo: "images/member2.jpg",
     seed: "nagarjuna"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    photo: "images/member 3.jpeg",
+    photo: "images/member3.jpg",
     seed: "karthik"
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    photo: "images/member 4.jpeg",
+    photo: "images/member4.jpg",
     seed: "massmithra"
   }
 ];
 
-// Render Services
+// 1. Render Members & Roles (WITH PHOTOS) in the INTRODUCTION (Hero)
+const introMembers = document.getElementById("intro-members");
+members.forEach((m) => {
+  const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
+  const item = document.createElement("div");
+  item.className = "intro-member";
+  item.innerHTML = `
+    <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+    <strong>${m.name}</strong>
+    <span>${m.role}</span>
+    <small>${m.bio}</small>
+  `;
+  introMembers.appendChild(item);
+});
+
+// 2. Render Companions Section (Photo + Name ONLY - no role/bio here)
+const squadGrid = document.getElementById("squad-grid");
+members.forEach((m) => {
+  const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div>
+      <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+      <h3>${m.name}</h3>
+    </div>
+    <button class="hire-btn" onclick="prefillCompanion('${m.name}')">Hire ${m.name}</button>
+  `;
+  squadGrid.appendChild(card);
+});
+
+// 3. Render Services
 const servicesGrid = document.getElementById("services-grid");
 services.forEach((s) => {
   const div = document.createElement("div");
@@ -97,24 +128,6 @@ services.forEach((s) => {
     <a href="#book" class="hire-btn" style="text-decoration:none;display:inline-block;">Hire for This</a>
   `;
   servicesGrid.appendChild(div);
-});
-
-// Render Companions (Name + Role + Bio only, no nickname)
-const squadGrid = document.getElementById("squad-grid");
-members.forEach((m) => {
-  const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <div>
-      <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
-      <h3>${m.name}</h3>
-      <div class="role">${m.role}</div>
-      <p class="bio">${m.bio}</p>
-    </div>
-    <button class="hire-btn" onclick="prefillCompanion('${m.name}')">Hire ${m.name}</button>
-  `;
-  squadGrid.appendChild(card);
 });
 
 // Populate Booking Dropdowns
@@ -135,7 +148,7 @@ services.forEach((s) => {
   serviceSelect.appendChild(opt);
 });
 
-// Prefill companion when clicking Hire on a member card
+// Prefill companion when clicking Hire
 function prefillCompanion(name) {
   companionSelect.value = name;
   document.getElementById("book").scrollIntoView({ behavior: "smooth" });
