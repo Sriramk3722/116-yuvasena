@@ -50,62 +50,63 @@ const services = [
   }
 ];
 
-// The 4 Companions (Name, Role, Bio)
+// The 4 Companions
 const members = [
   {
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    base: "images/member 1",
+    base: "images/member1",
     seed: "bhargav"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    base: "images/member 2",
+    base: "images/member2",
     seed: "nagarjuna"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    base: "images/member 3",
+    base: "images/member3",
     seed: "karthik"
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    base: "images/member 4",
+    base: "images/member4",
     seed: "massmithra"
   }
 ];
 
-// Smart image fallback: tries .jpg -> .jpeg -> .png -> .webp -> bot avatar
+// Independent fallback per <img> element
 function getImageTag(m) {
   const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
-  const exts = ["jpg", "jpeg", "png", "webp"];
-  let idx = 0;
-
-  window.__imgFallback = window.__imgFallback || {};
-  window.__imgFallback[m.seed] = { exts, idx: 0, base: m.base, fallback };
-
-  return `<img src="${m.base}.jpg" alt="${m.name}" onerror="handleImgError(this, '${m.seed}')" />`;
+  return `<img src="${m.base}.jpg"
+    alt="${m.name}"
+    data-idx="0"
+    data-base="${m.base}"
+    data-fallback="${fallback}"
+    onerror="handleImgError(this)" />`;
 }
 
-function handleImgError(imgEl, seed) {
-  const state = window.__imgFallback[seed];
-  state.idx++;
-  if (state.idx < state.exts.length) {
-    imgEl.src = `${state.base}.${state.exts[state.idx]}`;
+function handleImgError(imgEl) {
+  const exts = ["jpg", "jpeg", "png", "webp"];
+  let idx = parseInt(imgEl.dataset.idx, 10) + 1;
+
+  if (idx < exts.length) {
+    imgEl.dataset.idx = idx;
+    imgEl.src = `${imgEl.dataset.base}.${exts[idx]}`;
   } else {
     imgEl.onerror = null;
-    imgEl.src = state.fallback;
+    imgEl.src = imgEl.dataset.fallback;
   }
 }
 
-// 1. Render Introduction Member Cards (Photo + Name + Role + Bio)
+// 1. Intro Members (Photo + Name + Role + Bio)
 const introMembers = document.getElementById("intro-members");
 if (introMembers) {
   members.forEach((m) => {
@@ -121,7 +122,7 @@ if (introMembers) {
   });
 }
 
-// 2. Render Companions Section (Photo + Name + Hire button only)
+// 2. Companions Section (Photo + Name + Hire)
 const squadGrid = document.getElementById("squad-grid");
 if (squadGrid) {
   members.forEach((m) => {
@@ -138,7 +139,7 @@ if (squadGrid) {
   });
 }
 
-// 3. Render Services
+// 3. Services
 const servicesGrid = document.getElementById("services-grid");
 if (servicesGrid) {
   services.forEach((s) => {
@@ -157,7 +158,7 @@ if (servicesGrid) {
   });
 }
 
-// Populate Booking Dropdowns
+// Booking dropdowns
 const companionSelect = document.getElementById("book-companion");
 const serviceSelect = document.getElementById("book-service");
 
@@ -179,14 +180,12 @@ if (serviceSelect) {
   });
 }
 
-// Prefill companion when clicking Hire
 function prefillCompanion(name) {
   if (companionSelect) companionSelect.value = name;
   const bookSection = document.getElementById("book");
   if (bookSection) bookSection.scrollIntoView({ behavior: "smooth" });
 }
 
-// Booking Handler
 function handleBooking() {
   const companion = companionSelect.value;
   const service = serviceSelect.value;
