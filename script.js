@@ -56,64 +56,41 @@ const members = [
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    base: "images/member1",
+    photo: "images/member 1.jpg",
     seed: "bhargav"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    base: "images/member2",
+    photo: "images/member 2.jpg",
     seed: "nagarjuna"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    base: "images/member3",
+    photo: "images/member 3.jpg",
     seed: "karthik"
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    base: "images/member4",
+    photo: "images/member 4.jpg",
     seed: "massmithra"
   }
 ];
 
-// Independent fallback per <img> element
-function getImageTag(m) {
-  const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
-  return `<img src="${m.base}.jpg"
-    alt="${m.name}"
-    data-idx="0"
-    data-base="${m.base}"
-    data-fallback="${fallback}"
-    onerror="handleImgError(this)" />`;
-}
-
-function handleImgError(imgEl) {
-  const exts = ["jpg", "jpeg", "png", "webp"];
-  let idx = parseInt(imgEl.dataset.idx, 10) + 1;
-
-  if (idx < exts.length) {
-    imgEl.dataset.idx = idx;
-    imgEl.src = `${imgEl.dataset.base}.${exts[idx]}`;
-  } else {
-    imgEl.onerror = null;
-    imgEl.src = imgEl.dataset.fallback;
-  }
-}
-
-// 1. Intro Members (Photo + Name + Role + Bio)
+// 1. Render Intro Member Cards (Photo + Name + Role + Bio)
 const introMembers = document.getElementById("intro-members");
 if (introMembers) {
   members.forEach((m) => {
+    const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
     const item = document.createElement("div");
     item.className = "intro-member";
     item.innerHTML = `
-      ${getImageTag(m)}
+      <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
       <strong>${m.name}</strong>
       <span>${m.role}</span>
       <small>${m.bio}</small>
@@ -122,15 +99,16 @@ if (introMembers) {
   });
 }
 
-// 2. Companions Section (Photo + Name + Hire)
+// 2. Render Companions Section (Photo + Name + Hire)
 const squadGrid = document.getElementById("squad-grid");
 if (squadGrid) {
   members.forEach((m) => {
+    const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
       <div>
-        ${getImageTag(m)}
+        <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
         <h3>${m.name}</h3>
       </div>
       <button class="hire-btn" onclick="prefillCompanion('${m.name}')">Hire ${m.name}</button>
@@ -139,7 +117,7 @@ if (squadGrid) {
   });
 }
 
-// 3. Services
+// 3. Render Services
 const servicesGrid = document.getElementById("services-grid");
 if (servicesGrid) {
   services.forEach((s) => {
@@ -158,7 +136,7 @@ if (servicesGrid) {
   });
 }
 
-// Booking dropdowns
+// Booking Dropdowns
 const companionSelect = document.getElementById("book-companion");
 const serviceSelect = document.getElementById("book-service");
 
