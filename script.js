@@ -56,102 +56,134 @@ const members = [
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    photo: "images/member 1.jpg",
+    base: "images/member 1",
     seed: "bhargav"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    photo: "images/member 2.jpeg",
+    base: "images/member 2",
     seed: "nagarjuna"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    photo: "images/member 3.jpeg",
+    base: "images/member 3",
     seed: "karthik"
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    photo: "images/member 4.jpeg",
+    base: "images/member 4",
     seed: "massmithra"
   }
 ];
 
-// 1. Render Members & Roles (WITH PHOTOS) in the INTRODUCTION (Hero)
-const introMembers = document.getElementById("intro-members");
-members.forEach((m) => {
+// Smart image fallback: tries .jpg -> .jpeg -> .png -> .webp -> bot avatar
+function getImageTag(m) {
   const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
-  const item = document.createElement("div");
-  item.className = "intro-member";
-  item.innerHTML = `
-    <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
-    <strong>${m.name}</strong>
-    <span>${m.role}</span>
-    <small>${m.bio}</small>
-  `;
-  introMembers.appendChild(item);
-});
+  const exts = ["jpg", "jpeg", "png", "webp"];
+  let idx = 0;
 
-// 2. Render Companions Section (Photo + Name ONLY - no role/bio here)
+  window.__imgFallback = window.__imgFallback || {};
+  window.__imgFallback[m.seed] = { exts, idx: 0, base: m.base, fallback };
+
+  return `<img src="${m.base}.jpg" alt="${m.name}" onerror="handleImgError(this, '${m.seed}')" />`;
+}
+
+function handleImgError(imgEl, seed) {
+  const state = window.__imgFallback[seed];
+  state.idx++;
+  if (state.idx < state.exts.length) {
+    imgEl.src = `${state.base}.${state.exts[state.idx]}`;
+  } else {
+    imgEl.onerror = null;
+    imgEl.src = state.fallback;
+  }
+}
+
+// 1. Render Introduction Member Cards (Photo + Name + Role + Bio)
+const introMembers = document.getElementById("intro-members");
+if (introMembers) {
+  members.forEach((m) => {
+    const item = document.createElement("div");
+    item.className = "intro-member";
+    item.innerHTML = `
+      ${getImageTag(m)}
+      <strong>${m.name}</strong>
+      <span>${m.role}</span>
+      <small>${m.bio}</small>
+    `;
+    introMembers.appendChild(item);
+  });
+}
+
+// 2. Render Companions Section (Photo + Name + Hire button only)
 const squadGrid = document.getElementById("squad-grid");
-members.forEach((m) => {
-  const fallback = `https://api.dicebear.com/7.x/bottts/svg?seed=${m.seed}`;
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <div>
-      <img src="${m.photo}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallback}';" />
-      <h3>${m.name}</h3>
-    </div>
-    <button class="hire-btn" onclick="prefillCompanion('${m.name}')">Hire ${m.name}</button>
-  `;
-  squadGrid.appendChild(card);
-});
+if (squadGrid) {
+  members.forEach((m) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        ${getImageTag(m)}
+        <h3>${m.name}</h3>
+      </div>
+      <button class="hire-btn" onclick="prefillCompanion('${m.name}')">Hire ${m.name}</button>
+    `;
+    squadGrid.appendChild(card);
+  });
+}
 
 // 3. Render Services
 const servicesGrid = document.getElementById("services-grid");
-services.forEach((s) => {
-  const div = document.createElement("div");
-  div.className = "card";
-  div.innerHTML = `
-    <div>
-      <div class="service-icon">${s.icon}</div>
-      <h3>${s.title}</h3>
-      <div class="price-tag">${s.price}</div>
-      <p class="bio">${s.desc}</p>
-    </div>
-    <a href="#book" class="hire-btn" style="text-decoration:none;display:inline-block;">Hire for This</a>
-  `;
-  servicesGrid.appendChild(div);
-});
+if (servicesGrid) {
+  services.forEach((s) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div>
+        <div class="service-icon">${s.icon}</div>
+        <h3>${s.title}</h3>
+        <div class="price-tag">${s.price}</div>
+        <p class="bio">${s.desc}</p>
+      </div>
+      <a href="#book" class="hire-btn" style="text-decoration:none;display:inline-block;">Hire for This</a>
+    `;
+    servicesGrid.appendChild(div);
+  });
+}
 
 // Populate Booking Dropdowns
 const companionSelect = document.getElementById("book-companion");
 const serviceSelect = document.getElementById("book-service");
 
-members.forEach((m) => {
-  const opt = document.createElement("option");
-  opt.value = m.name;
-  opt.textContent = `${m.name} (${m.role})`;
-  companionSelect.appendChild(opt);
-});
+if (companionSelect) {
+  members.forEach((m) => {
+    const opt = document.createElement("option");
+    opt.value = m.name;
+    opt.textContent = `${m.name} (${m.role})`;
+    companionSelect.appendChild(opt);
+  });
+}
 
-services.forEach((s) => {
-  const opt = document.createElement("option");
-  opt.value = s.title;
-  opt.textContent = `${s.icon} ${s.title}`;
-  serviceSelect.appendChild(opt);
-});
+if (serviceSelect) {
+  services.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s.title;
+    opt.textContent = `${s.icon} ${s.title}`;
+    serviceSelect.appendChild(opt);
+  });
+}
 
 // Prefill companion when clicking Hire
 function prefillCompanion(name) {
-  companionSelect.value = name;
-  document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+  if (companionSelect) companionSelect.value = name;
+  const bookSection = document.getElementById("book");
+  if (bookSection) bookSection.scrollIntoView({ behavior: "smooth" });
 }
 
 // Booking Handler
