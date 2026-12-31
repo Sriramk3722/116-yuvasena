@@ -57,28 +57,32 @@ const members = [
     role: "Sleep Master",
     bio: "Arrives late leaves early",
     photo: "images/member 1.jpg",
-    seed: "bhargav"
+    seed: "bhargav",
+    whatsapp: "917680840985"
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
     photo: "images/member 2.jpg",
-    seed: "nagarjuna"
+    seed: "nagarjuna",
+    whatsapp: "918219888238"
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
     photo: "images/member 3.jpg",
-    seed: "karthik"
+    seed: "karthik",
+    whatsapp: "916302716313" 
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
     photo: "images/member 4.jpg",
-    seed: "massmithra"
+    seed: "massmithra",
+    whatsapp: "919701427307"
   }
 ];
 
