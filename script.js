@@ -50,41 +50,48 @@ const services = [
   }
 ];
 
-// The 4 Companions
+// ============================================
+// 4 Companions with their own WhatsApp numbers
+// IMPORTANT: Replace the whatsapp numbers below with real numbers
+// Format: Country code + number, NO "+" and NO spaces (e.g., 919876543210)
+// ============================================
 const members = [
   {
     name: "Bhargav",
     role: "Sleep Master",
     bio: "Arrives late leaves early",
-    photo: "images/member 1.jpg",
+    photo: "images/member1.jpg",
     seed: "bhargav",
-    whatsapp: "917680840985"
+    whatsapp: "917680840985"   // <-- Replace with Bhargav's real WhatsApp number
   },
   {
     name: "Nagarjuna",
     role: "Roast king",
     bio: "Always roasts",
-    photo: "images/member 2.jpg",
+    photo: "images/member2.jpg",
     seed: "nagarjuna",
-    whatsapp: "918219888238"
+    whatsapp: "918219888238"   // <-- Replace with Nagarjuna's real WhatsApp number
   },
   {
     name: "Karthik",
     role: "Chill guy",
     bio: "Vibe keeper",
-    photo: "images/member 3.jpg",
+    photo: "images/member3.jpg",
     seed: "karthik",
-    whatsapp: "916302716313" 
+    whatsapp: "916302716313"   // <-- Replace with Karthik's real WhatsApp number
   },
   {
     name: "Mass Mithra",
     role: "Foodie",
     bio: "First to order last to pay",
-    photo: "images/member 4.jpg",
+    photo: "images/member4.jpg",
     seed: "massmithra",
-    whatsapp: "919701427307"
+    whatsapp: "919701427307"   // <-- Replace with Mass Mithra's real WhatsApp number
   }
 ];
+
+// Default fallback WhatsApp number if a member number is missing
+const DEFAULT_WHATSAPP = "919876543210";
 
 // 1. Render Intro Member Cards (Photo + Name + Role + Bio)
 const introMembers = document.getElementById("intro-members");
@@ -103,7 +110,7 @@ if (introMembers) {
   });
 }
 
-// 2. Render Companions Section (Photo + Name + Hire)
+// 2. Render Companions Section (Photo + Name + Hire button)
 const squadGrid = document.getElementById("squad-grid");
 if (squadGrid) {
   members.forEach((m) => {
@@ -140,7 +147,7 @@ if (servicesGrid) {
   });
 }
 
-// Booking Dropdowns
+// 4. Populate Booking Dropdowns
 const companionSelect = document.getElementById("book-companion");
 const serviceSelect = document.getElementById("book-service");
 
@@ -162,25 +169,47 @@ if (serviceSelect) {
   });
 }
 
+// Prefill companion when clicking Hire
 function prefillCompanion(name) {
   if (companionSelect) companionSelect.value = name;
   const bookSection = document.getElementById("book");
   if (bookSection) bookSection.scrollIntoView({ behavior: "smooth" });
 }
 
+// Booking Handler (Option 2: Direct to selected companion's WhatsApp)
 function handleBooking() {
-  const companion = companionSelect.value;
+  const companionName = companionSelect.value;
   const service = serviceSelect.value;
-  const name = document.getElementById("book-name").value.trim();
+  const visitorName = document.getElementById("book-name").value.trim();
   const note = document.getElementById("book-note").value.trim();
   const result = document.getElementById("booking-result");
 
-  if (!name) {
+  if (!visitorName) {
     result.style.color = "#dc2626";
     result.textContent = "Please enter your name first!";
     return;
   }
 
-  result.style.color = "#4f46e5";
-  result.textContent = `✅ Booking Request Sent! ${companion} will join you for "${service}"${note ? " — " + note : ""}.`;
+  // Find the selected companion's WhatsApp number
+  const selectedMember = members.find((m) => m.name === companionName);
+  const targetNumber = selectedMember?.whatsapp || DEFAULT_WHATSAPP;
+
+  // Message sent to the companion
+  const message = `Hi ${companionName}! 👋
+
+I want to hire you from 116 Yuvasena - Fun Service Party.
+
+Companion: ${companionName}
+Service: ${service}
+My Name: ${visitorName}
+Plan / Note: ${note || "No extra note"}
+
+Please confirm my booking!`;
+
+  const whatsappURL = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
+
+  result.style.color = "#16a34a";
+  result.textContent = `✅ Opening WhatsApp to contact ${companionName}...`;
+
+  window.open(whatsappURL, "_blank");
 }
